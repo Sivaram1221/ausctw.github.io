@@ -4,6 +4,7 @@
 <head>
     <base href="..">
     <link rel="shortcut icon" type="image/png" href="assets/favicon.png"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Australian Communication Theory Workshop 2027">
     <meta name="resource-type" content="document">
     <meta name="distribution" content="global">
@@ -16,7 +17,6 @@
     </script>
 
     <style>
-        /* Minimalist Academic Styling */
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
             color: #222;
@@ -97,12 +97,15 @@
             font-weight: 600;
         }
 
+        /* Day headings */
         h3 {
-            font-size: 1.2rem;
-            color: #222;
-            margin-top: 35px;
-            margin-bottom: 10px;
-            font-weight: 600;
+            font-size: 1.4rem;
+            color: #12304f;
+            margin-top: 50px;
+            margin-bottom: 8px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #12304f;
+            font-weight: 700;
         }
 
         p {
@@ -110,45 +113,111 @@
             margin-bottom: 15px;
         }
 
-        /* Clean Program Tables */
+        /* Program tables: each row is a separate colour-coded block */
         .programme-table {
             width: 100%;
-            border-collapse: collapse;
+            border-collapse: separate;
+            border-spacing: 0 6px;
             margin-bottom: 25px;
             font-size: 0.95rem;
         }
 
         .programme-table th,
         .programme-table td {
-            padding: 10px 12px;
-            border-bottom: 1px solid #eaeaea;
+            padding: 11px 16px;
             text-align: left;
             vertical-align: top;
         }
 
         .programme-table th {
-            background-color: #f8f9fa;
-            color: #111;
+            color: #555;
+            font-size: 0.85rem;
             font-weight: 600;
+            padding-top: 4px;
+            padding-bottom: 4px;
+        }
+
+        .programme-table tbody tr {
+            --accent: #8a939c;
+            --tint: #f5f6f7;
+        }
+
+        .programme-table tbody td {
+            background-color: var(--tint);
+        }
+        .programme-table tbody td:first-child {
+            border-left: 5px solid var(--accent);
+            border-radius: 5px 0 0 5px;
+        }
+        .programme-table tbody td:last-child {
+            border-radius: 0 5px 5px 0;
+        }
+
+        .programme-table tbody strong {
+            color: var(--accent);
+        }
+        .programme-table tbody em {
+            color: #333;
+            font-style: normal;
         }
 
         .time-col {
             width: 140px;
             white-space: nowrap;
-            color: #555;
+            color: #444;
             font-weight: 500;
+            font-variant-numeric: tabular-nums;
         }
 
-        .break-row td {
-            background-color: #fafbfc;
-            color: #666;
+        /* Session colours: edit --accent (bar and title) and --tint (background) */
+        .programme-table tbody .keynote-row {
+            --accent: #a61e4d;
+            --tint: #fbe9ef;
+        }
+        .programme-table tbody .talk-row {
+            --accent: #0056b3;
+            --tint: #edf4fc;
+        }
+        .programme-table tbody .industry-row {
+            --accent: #944200;
+            --tint: #fff1dc;
+        }
+        .programme-table tbody .panel-row {
+            --accent: #0b6660;
+            --tint: #e3f4f2;
+        }
+
+        /* Keynotes are slightly larger than other sessions */
+        .programme-table .keynote-row td {
+            padding-top: 16px;
+            padding-bottom: 16px;
+        }
+        .programme-table .keynote-row strong {
+            font-size: 1.1rem;
+        }
+
+        /* Registration and breaks */
+        .programme-table .registration-row strong,
+        .programme-table .break-row strong {
+            color: #444;
+        }
+        .programme-table .break-row td {
+            color: #555;
+            padding-top: 7px;
+            padding-bottom: 7px;
+        }
+        .programme-table .break-row td:last-child {
             font-style: italic;
         }
 
-        .social-row td {
-            background-color: #f0f4f8;
-            color: #003366;
-            font-weight: 500;
+        /* Networking and social events */
+        .programme-table tbody .social-row {
+            --accent: #12304f;
+            --tint: #12304f;
+        }
+        .programme-table .social-row td,
+        .programme-table .social-row strong {
+            color: #ffffff;
         }
 
         footer {
@@ -166,6 +235,40 @@
         }
         footer a:hover {
             text-decoration: underline;
+        }
+
+        /* Small screens */
+        @media (max-width: 600px) {
+            .page-container {
+                margin: 20px auto;
+                padding: 0 14px;
+            }
+            .site-header h1 {
+                font-size: 2.2rem;
+            }
+            .banner-box {
+                height: 200px;
+            }
+            .programme-table th,
+            .programme-table td {
+                padding-left: 10px;
+                padding-right: 10px;
+            }
+            .time-col {
+                width: 105px;
+                font-size: 0.85rem;
+            }
+        }
+
+        /* Keep colours when printing and avoid splitting rows across pages */
+        @media print {
+            .programme-table tbody td {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .programme-table tr {
+                break-inside: avoid;
+            }
         }
     </style>
 </head>
@@ -218,25 +321,25 @@
                 </tr>
             </thead>
             <tbody>
-                <tr>
+                <tr class="registration-row">
                     <td class="time-col">08:30 – 09:00</td>
                     <td><strong>Conference Registration</strong></td>
                 </tr>
-                <tr>
+                <tr class="keynote-row">
                     <td class="time-col">09:00 – 09:45</td>
                     <td>
                         <strong>Keynote 1</strong><br>
                         <em>Jihong Park (Singapore University of Technology and Design)</em>
                     </td>
                 </tr>
-                <tr>
+                <tr class="talk-row">
                     <td class="time-col">09:45 – 10:15</td>
                     <td>
                         <strong>Technical Talk 1</strong><br>
                         <em>Seung-Woo Ko (Inha University)</em>
                     </td>
                 </tr>
-                <tr>
+                <tr class="talk-row">
                     <td class="time-col">10:15 – 10:45</td>
                     <td>
                         <strong>Technical Talk 2</strong><br>
@@ -247,14 +350,14 @@
                     <td class="time-col">10:45 – 11:45</td>
                     <td>Coffee + Poster Session 1</td>
                 </tr>
-                <tr>
+                <tr class="talk-row">
                     <td class="time-col">11:45 – 12:15</td>
                     <td>
                         <strong>Technical Talk 3</strong><br>
                         <em>Joongheon Kim (Korea University)</em>
                     </td>
                 </tr>
-                <tr>
+                <tr class="talk-row">
                     <td class="time-col">12:15 – 12:45</td>
                     <td>
                         <strong>Technical Talk 4</strong><br>
@@ -265,14 +368,14 @@
                     <td class="time-col">12:45 – 13:30</td>
                     <td><strong>Lunch</strong></td>
                 </tr>
-                <tr>
+                <tr class="talk-row">
                     <td class="time-col">13:30 – 14:00</td>
                     <td>
                         <strong>Technical Talk 5</strong><br>
                         <em>Yo-Seb Jeon (Pohang University of Science and Technology)</em>
                     </td>
                 </tr>
-                <tr>
+                <tr class="talk-row">
                     <td class="time-col">14:00 – 14:30</td>
                     <td>
                         <strong>Technical Talk 6</strong><br>
@@ -283,14 +386,14 @@
                     <td class="time-col">14:30 – 15:00</td>
                     <td>Afternoon Tea</td>
                 </tr>
-                <tr>
+                <tr class="talk-row">
                     <td class="time-col">15:00 – 15:30</td>
                     <td>
                         <strong>Technical Talk 7</strong><br>
                         <em>Sina Vafi (Charles Darwin University)</em>
                     </td>
                 </tr>
-                <tr>
+                <tr class="industry-row">
                     <td class="time-col">15:30 – 16:00</td>
                     <td>
                         <strong>Technical Talk 8 (Industry Talk #1)</strong><br>
@@ -301,7 +404,7 @@
                     <td class="time-col">16:00 – 16:10</td>
                     <td>Break</td>
                 </tr>
-                <tr>
+                <tr class="panel-row">
                     <td class="time-col">16:10 – 17:20</td>
                     <td>
                         <strong>Panel Discussion 1</strong><br>
@@ -327,25 +430,25 @@
                 </tr>
             </thead>
             <tbody>
-                <tr>
+                <tr class="registration-row">
                     <td class="time-col">08:30 – 09:00</td>
                     <td><strong>Registration</strong></td>
                 </tr>
-                <tr>
+                <tr class="keynote-row">
                     <td class="time-col">09:00 – 09:45</td>
                     <td>
                         <strong>Keynote 2</strong><br>
                         <em>Withawat Withayachumnankul (Adelaide University)</em>
                     </td>
                 </tr>
-                <tr>
+                <tr class="talk-row">
                     <td class="time-col">09:45 – 10:15</td>
                     <td>
                         <strong>Technical Talk 9</strong><br>
                         <em>Seong-Lyun Kim (Yonsei University)</em>
                     </td>
                 </tr>
-                <tr>
+                <tr class="talk-row">
                     <td class="time-col">10:15 – 10:45</td>
                     <td>
                         <strong>Technical Talk 10</strong><br>
@@ -356,14 +459,14 @@
                     <td class="time-col">10:45 – 11:45</td>
                     <td>Coffee + Poster Session 2</td>
                 </tr>
-                <tr>
+                <tr class="talk-row">
                     <td class="time-col">11:45 – 12:15</td>
                     <td>
                         <strong>Technical Talk 11</strong><br>
                         <em>Seung-Chan Lim (Hongik University)</em>
                     </td>
                 </tr>
-                <tr>
+                <tr class="talk-row">
                     <td class="time-col">12:15 – 12:45</td>
                     <td>
                         <strong>Technical Talk 12</strong><br>
@@ -374,14 +477,14 @@
                     <td class="time-col">12:45 – 13:30</td>
                     <td><strong>Lunch</strong></td>
                 </tr>
-                <tr>
+                <tr class="talk-row">
                     <td class="time-col">13:30 – 14:00</td>
                     <td>
                         <strong>Technical Talk 13</strong><br>
                         <em>Weijie Yuan (Monash University)</em>
                     </td>
                 </tr>
-                <tr>
+                <tr class="talk-row">
                     <td class="time-col">14:00 – 14:30</td>
                     <td>
                         <strong>Technical Talk 14</strong><br>
@@ -392,14 +495,14 @@
                     <td class="time-col">14:30 – 15:00</td>
                     <td>Afternoon Tea</td>
                 </tr>
-                <tr>
+                <tr class="talk-row">
                     <td class="time-col">15:00 – 15:30</td>
                     <td>
                         <strong>Technical Talk 15</strong><br>
                         <em>Hyeongtaek Lee (Ewha Womans University)</em>
                     </td>
                 </tr>
-                <tr>
+                <tr class="industry-row">
                     <td class="time-col">15:30 – 16:00</td>
                     <td>
                         <strong>Technical Talk 16 (Industry Talk #2)</strong><br>
@@ -410,7 +513,7 @@
                     <td class="time-col">16:00 – 16:10</td>
                     <td>Break</td>
                 </tr>
-                <tr>
+                <tr class="panel-row">
                     <td class="time-col">16:10 – 17:20</td>
                     <td>
                         <strong>Panel Discussion 2</strong><br>
@@ -436,25 +539,25 @@
                 </tr>
             </thead>
             <tbody>
-                <tr>
+                <tr class="registration-row">
                     <td class="time-col">08:30 – 09:00</td>
                     <td><strong>Registration</strong></td>
                 </tr>
-                <tr>
+                <tr class="talk-row">
                     <td class="time-col">09:00 – 09:30</td>
                     <td>
                         <strong>Technical Talk 17</strong><br>
                         <em>Graeme Woodward (University of Canterbury)</em>
                     </td>
                 </tr>
-                <tr>
+                <tr class="talk-row">
                     <td class="time-col">09:30 – 10:00</td>
                     <td>
                         <strong>Technical Talk 18</strong><br>
                         <em>Chentao Yue (The University of Sydney)</em>
                     </td>
                 </tr>
-                <tr>
+                <tr class="industry-row">
                     <td class="time-col">10:00 – 10:30</td>
                     <td>
                         <strong>Technical Talk 19 (Industry Talk #3)</strong><br>
@@ -465,28 +568,28 @@
                     <td class="time-col">10:30 – 11:00</td>
                     <td>Morning Tea</td>
                 </tr>
-                <tr>
+                <tr class="talk-row">
                     <td class="time-col">11:00 – 11:30</td>
                     <td>
                         <strong>Technical Talk 20</strong><br>
                         <em>Yun Hee Kim (Kyung Hee University)</em>
                     </td>
                 </tr>
-                <tr>
+                <tr class="talk-row">
                     <td class="time-col">11:30 – 12:00</td>
                     <td>
                         <strong>Technical Talk 21</strong><br>
                         <em>Zhouyou Gu (Singapore University of Technology and Design)</em>
                     </td>
                 </tr>
-                <tr>
+                <tr class="talk-row">
                     <td class="time-col">12:00 – 12:30</td>
                     <td>
                         <strong>Technical Talk 22</strong><br>
                         <em>Sivaram Krishnan (Adelaide University)</em>
                     </td>
                 </tr>
-                <tr>
+                <tr class="talk-row">
                     <td class="time-col">12:30 – 1:00</td>
                     <td>
                         <strong>Technical Talk 23</strong><br>
